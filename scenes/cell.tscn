@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://bcfdumi2xsq12"]
+
+[ext_resource type="Script" uid="uid://na6ah443qh7g" path="res://scripts/cell.gd" id="1_upbjj"]
+[ext_resource type="Shader" uid="uid://e5ovmlsmh1yr" path="res://shaders/cell.gdshader" id="2_0s7o3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nm02e"]
+shader = ExtResource("2_0s7o3")
+shader_parameter/color = Color(1, 0.376471, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0s7o3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0s7o3"]
+
+[node name="Cell" type="Area2D"]
+script = ExtResource("1_upbjj")
+cell_color = Color(0.910849, 0.586217, 1.92523e-06, 1)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+material = SubResource("ShaderMaterial_nm02e")
+scale = Vector2(20, 20)
+mesh = SubResource("SphereMesh_0s7o3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_0s7o3")
